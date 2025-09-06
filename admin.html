@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin - ARD store</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="admin-center">
+    <div id="loginCard" class="card admin-card">
+      <h2>Login Admin</h2>
+      <input id="user" placeholder="Username" />
+      <input id="pass" placeholder="Password" type="password" />
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button id="loginBtn" class="btn green">Login</button>
+      </div>
+      <p id="loginMsg" class="muted"></p>
+    </div>
+
+    <div id="chooseGameAdmin" class="card admin-card" style="display:none">
+      <h3>Pilih Game (Admin)</h3>
+      <p>Pilih game yang ingin Anda kelola:</p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn green" onclick="adminSelectGame('freefire')">Free Fire</button>
+        <button class="btn wa" onclick="adminSelectGame('ml')">Mobile Legend</button>
+      </div>
+    </div>
+
+    <div id="panel" class="admin-panel" style="display:none; width:100%;max-width:1200px">
+      <div class="panel-inner">
+        <h2>Panel Admin - <span id="adminGameLabel"></span></h2>
+
+        <div class="admin-grid">
+          <form id="accountForm" class="card admin-card">
+            <h3>Tambah / Edit Akun</h3>
+            <input id="accId" type="hidden"/>
+            <input id="title" placeholder="Judul akun (contoh: Akun Sultan Rank Heroic)" required/>
+            <input id="rank" placeholder="Rank (misal: Heroic)" required/>
+            <input id="level" type="number" placeholder="Level" required/>
+            <input id="vault" type="number" placeholder="Vault (jumlah skin)"/>
+            <input id="diamond" type="number" placeholder="Diamond"/>
+            <input id="price" type="number" placeholder="Harga (Rp)" required/>
+            <textarea id="desc" placeholder="Deskripsi lengkap"></textarea>
+            <input id="images" placeholder="URL gambar (pisahkan dengan koma)" />
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn green" type="submit">Simpan</button>
+              <button class="btn" type="button" id="clearForm">Bersihkan</button>
+            </div>
+          </form>
+
+          <div class="card admin-card">
+            <h3>Daftar Akun (Preview)</h3>
+            <div id="adminList" class="grid-4 small-grid"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="logout" class="btn">Logout</button>
+          <button id="exportBtn" class="btn">Export JSON</button>
+          <input id="importFile" type="file" accept=".json" style="display:none" />
+          <button id="importBtn" class="btn">Import JSON</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>

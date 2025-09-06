@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "title": "Akun Push Rank Grandmaster",
+    "rank": "Grandmaster",
+    "level": 71,
+    "vault": 95,
+    "diamond": 120,
+    "price": 2200000,
+    "desc": "Deskripsi lengkap: akun Push Rank Grandmaster. Vault = 95. Rank = Grandmaster. Level = 71. Diamond = 120.",
+    "images": ["https://via.placeholder.com/800x500?text=1","https://via.placeholder.com/800x500?text=2"]
+  },
+  {
+    "id": 2,
+    "title": "Akun Sultan Rank Heroic",
+    "rank": "Heroic",
+    "level": 75,
+    "vault": 126,
+    "diamond": 500,
+    "price": 1500000,
+    "desc": "Akun Sultan Rank Heroic - Koleksi skin banyak.",
+    "images": ["https://via.placeholder.com/800x500?text=A","https://via.placeholder.com/800x500?text=B"]
+  }
+]

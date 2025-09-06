@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ARD store - Marketplace</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LANGSUNG PILIH GAME -->
+  <div id="chooseGameScreen" class="center-screen">
+    <div class="card small-card">
+      <h2>Pilih Game</h2>
+      <p>Silakan pilih game untuk melihat akun:</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <button class="btn green" onclick="startAs('freefire')">Free Fire</button>
+        <button class="btn wa" onclick="startAs('ml')">Mobile Legend</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE -->
+  <header class="topbar" style="display:none" id="mainHeader">
+    <div class="container header-row">
+      <div class="brand">ARD store</div>
+      <div class="right-actions">
+        <span id="currentGameLabel" class="muted"></span>
+        <button class="btn" id="changeGameBtn">Ganti Game</button>
+        <button class="btn" id="openAdminBtn">Admin</button>
+        <button class="cart-icon" id="cartBtn">Keranjang <span id="cartCount">0</span></button>
+      </div>
+    </div>
+
+    <div class="container filters-row">
+      <input id="q" placeholder="Cari (judul / deskripsi / tag)" />
+      <select id="rankFilter"><option value="">Semua Rank</option><option>Grandmaster</option><option>Heroic</option><option>Diamond</option><option>Sultan</option></select>
+      <input id="minLv" type="number" placeholder="Min Lv" />
+      <input id="maxLv" type="number" placeholder="Max Lv" />
+      <input id="minPrice" type="number" placeholder="Harga Min (Rp)" />
+      <input id="maxPrice" type="number" placeholder="Harga Max (Rp)" />
+      <select id="sort"><option value="new">Terbaru</option><option value="price_asc">Harga termurah</option><option value="price_desc">Harga termahal</option></select>
+      <button id="applyBtn" class="btn">Apply</button>
+      <button id="resetBtn" class="btn">Reset Filter</button>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent" style="display:none">
+    <section id="list" class="grid-4"></section>
+  </main>
+
+  <!-- MODAL DETAIL -->
+  <div id="detailModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeDetail">&times;</button>
+      <div class="modal-body">
+        <div class="detail-left">
+          <div class="slidewrap"><img id="slideImg" src="" alt=""></div>
+          <div id="thumbs" class="thumbs"></div>
+          <div class="slide-controls">
+            <button id="prevImg" class="btn">Prev</button>
+            <button id="nextImg" class="btn">Next</button>
+          </div>
+        </div>
+        <div class="detail-right">
+          <h2 id="detailTitle"></h2>
+          <div id="detailMeta" class="muted"></div>
+          <p id="detailDesc"></p>
+          <h3 id="detailPrice" class="price"></h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button id="addToCartBtn" class="btn orange">Masukkan Keranjang</button>
+            <button id="buyNowBtn" class="btn green">Beli sekarang</button>
+            <button id="chatBtn" class="btn wa">Tanya tentang akun ini</button>
+            <button id="closeBtn" class="btn">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART PANEL -->
+  <aside id="cartPanel" class="cart-panel" style="display:none">
+    <h3>Keranjang</h3>
+    <ul id="cartList"></ul>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button id="checkoutBtn" class="btn green">Beli Sekarang</button>
+      <button id="emptyCartBtn" class="btn">Kosongkan</button>
+    </div>
+  </aside>
+
+<script src="script.js"></script>
+</body>
+</html>
